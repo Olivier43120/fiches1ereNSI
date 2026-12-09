@@ -1,0 +1,7 @@
+{
+    "titre": "Année scolaire 2026-2027",
+    "pdf": "pdf/PorteeVariables.pdf",
+    "notebook": "https://gist.githubusercontent.com/Olivier43120/3e515ee4bfd1c541e377423f01e029c1/raw/13179a1f97f1c674710f7c188d2401e144f56f7b/porteeCorrection.ipynb",
+    "descriptif": "Maintenant que nous avons vus les principaux types construits (listes et dictionnaires), intéressons nous à l'une de leurs particularités : ce sont des types mutables, et par conséquent nous pouvons produire des codes à effet de bord. Tout ce charabia va être expliqué ici.",
+    "lien": "archives/PorteeVariables.zip"
+}
