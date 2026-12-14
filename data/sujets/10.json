@@ -1,0 +1,7 @@
+{
+    "titre": "Année scolaire 2026-2027",
+    "pdf": "pdf/Dictionnaires.pdf",
+    "notebook": "https://gist.githubusercontent.com/Olivier43120/711325f8b8b80fbc30b7cdde5cd53cd5/raw/58b46a7be8df1f58a0d6b37e0b3bfaaeb7363bb5/DicoCorrection.ipynb",
+    "descriptif": "Dernier type construit de l'année : le dictionaire. Cette structure n'est pas plus difficile que la liste en soit, mais diffère de son utilisation et sera donc parfois source de confusion. Cette structure contient des éléments qui sont des mises en relation entre une clé et une valeur. Cette structure sera fondamentale en classe de Terminale.",
+    "lien": "archives/Dictionnaires.zip"
+}
