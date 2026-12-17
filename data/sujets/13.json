@@ -1,7 +1,7 @@
 {
     "titre": "Année scolaire 2026-2027",
     "pdf": "pdf/tris.pdf",
-    "notebook": "https://notebook.basthon.fr/?from=https://gist.githubusercontent.com/Olivier43120/3d7aa54316b4aaa920856e935191d64b/raw/83445375b556052b06edf29b9da33e7d1ee27c14/triEnonces.ipynb",
+    "notebook": "https://gist.githubusercontent.com/Olivier43120/3d7aa54316b4aaa920856e935191d64b/raw/83445375b556052b06edf29b9da33e7d1ee27c14/triEnonces.ipynb",
     "descriptif": "Passage obligé de l'année : les algorithmes de tris. Ceux que nous verrons cette année sont simples mais peu efficaces (voir la notion de complexité temporelle, qui arrivera bientôt). L'homme a besoin de trier des informations : trnasactions bancaires, photos, .... Tous les jours, des millliards de données sont traitées et triées. La recherche d'algorithmes efficaces consistue une question légitime.",
     "lien": "archives/tris.zip"
 }
