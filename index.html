@@ -503,6 +503,44 @@
     const STORAGE_KEY = 'tp_locked';
     const EXEMPT_KEY = 'tp_exempt_until';
     const LOG_KEY = 'tp_lock_log';
+        // ===== PLANNING : créneaux pendant lesquels le verrouillage est actif =====
+    // day : 0 = dimanche, 1 = lundi, 2 = mardi, 3 = mercredi, 4 = jeudi, 5 = vendredi, 6 = samedi
+    // Heures au format "HH:MM" (heure de Paris)
+    const SCHEDULE = [
+        { day: 2, start: '10:00', end: '12:00' }, // mardi 10h-12h
+        { day: 4, start: '10:00', end: '12:00' }  // jeudi 10h-12h
+    ];
+    const TIMEZONE = 'Europe/Paris';
+
+    function toMinutes(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+    }
+
+    // Vrai si on est actuellement dans un créneau de restriction
+    function isRestrictedNow() {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: TIMEZONE,
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).formatToParts(new Date());
+        const get = type => parts.find(p => p.type === type).value;
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const day = dayMap[get('weekday')];
+        const now = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+        return SCHEDULE.some(s => s.day === day && now >= toMinutes(s.start) && now < toMinutes(s.end));
+    }
+
+    // Hors créneau : on nettoie tout état de verrouillage et on retire l'écran de blocage
+    function releaseIfOutsideSchedule() {
+        if (isRestrictedNow()) return;
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(LOG_KEY);
+        if (overlay.classList.contains('active')) hideOverlay();
+    }
+
     // Période de grâce : navigation volontaire interne (menu déroulant, PDF...)
     let graceUntil = 0;
     function allowInternalNavigation(ms = 3000) {
@@ -558,6 +596,7 @@
     }
 
     function lock() {
+        if (!isRestrictedNow()) return;              // hors créneau : aucune restriction
         if (Date.now() < graceUntil) return;
         if (isExempt()) return; // élève dispensé : on ne fait rien
         if (!isLocked()) {
@@ -615,13 +654,17 @@
         }, 150);
     });
 
-    // 3) Page déjà verrouillée avant (rechargement, nouvel onglet), sauf si dispense
-    if (isLocked() && !isExempt()) showOverlay();
+    // 3) Au chargement : hors créneau on nettoie, sinon on réaffiche le blocage éventuel
+    releaseIfOutsideSchedule();
+    if (isRestrictedNow() && isLocked() && !isExempt()) showOverlay();
+
+    // Vérification régulière : si le créneau se termine, le blocage disparaît tout seul
+    setInterval(releaseIfOutsideSchedule, 30000);
 
     // 4) Synchronisation entre onglets
     window.addEventListener('storage', e => {
         if (e.key === STORAGE_KEY) {
-            if (e.newValue === '1' && !isExempt()) showOverlay();
+            if (e.newValue === '1' && isRestrictedNow() && !isExempt()) showOverlay();
             else if (e.newValue !== '1') hideOverlay();
         }
         if (e.key === EXEMPT_KEY && isExempt()) hideOverlay();
